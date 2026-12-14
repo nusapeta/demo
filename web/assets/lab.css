@@ -1,17 +1,19 @@
 :root {
   color-scheme: light;
-  --surface: #fffdf3;
-  --surface-quiet: #f9f4e2;
-  --surface-raised: #fffdf3;
-  --ink: #14120e;
-  --muted: #33302a;
-  --line: #14120e;
-  --accent: #2450c8;
-  --accent-strong: #1a3aa0;
-  --orange: #c9331d;
-  --orange-hover: #b02e19;
-  --sun: #ffcc33;
-  --focus: #2450c8;
+  --surface: #f2ebde;
+  --surface-quiet: #e9e1d4;
+  --surface-raised: #fbf6ea;
+  --ink: #2e2e2e;
+  --muted: #4a453c;
+  --line: #2e2e2e;
+  --accent: #3b5998;
+  --accent-strong: #2f4c86;
+  --orange: #8c2727;
+  --orange-hover: #7a2222;
+  --sun: #b5a642;
+  --focus: #3b5998;
+  --paper: #e9e1d4;
+  --radius: 8px;
 }
 
 * {
@@ -23,7 +25,10 @@ body {
   padding: 24px 16px 48px;
   background: var(--surface-quiet);
   color: var(--ink);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(46, 46, 46, 0.035) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 80% 6%, rgba(181, 166, 66, 0.1), transparent 44%);
+  font-family: "Courier New", Courier, "Liberation Mono", "DejaVu Sans Mono", monospace;
   font-size: 16px;
   line-height: 1.45;
 }
@@ -110,7 +115,7 @@ h2 {
   min-height: 44px;
   padding: 0 10px;
   border: 3px solid var(--line);
-  border-radius: 0;
+  border-radius: var(--radius);
   background: var(--surface-raised);
   color: var(--ink);
   font-family: inherit;
@@ -119,7 +124,7 @@ h2 {
 }
 
 .lab-form input::placeholder {
-  color: #5c574c;
+  color: var(--muted);
   opacity: 1;
 }
 
@@ -127,7 +132,7 @@ h2 {
   min-height: 44px;
   padding: 10px 16px;
   border: 3px solid var(--line);
-  border-radius: 0;
+  border-radius: var(--radius);
   background: var(--surface-quiet);
   color: var(--ink);
   font-family: inherit;
@@ -151,12 +156,12 @@ h2 {
 
 .button--primary {
   background: var(--orange);
-  color: #ffffff;
+  color: var(--paper);
 }
 
 .button--primary:hover:not(:disabled) {
   background: var(--orange-hover);
-  color: #ffffff;
+  color: var(--paper);
 }
 
 .lab-out {
@@ -165,8 +170,8 @@ h2 {
   padding: 10px 12px;
   overflow: auto;
   border: 3px solid var(--line);
-  background: #14120e;
-  color: #f3ecd6;
+  background: var(--ink);
+  color: var(--paper);
   font-family: inherit;
   font-size: 0.78rem;
   line-height: 1.5;
@@ -177,11 +182,11 @@ h2 {
 
 .lab-out[data-tone="error"] {
   border-color: var(--orange);
-  color: #ffd8cd;
+  color: #f0c9c2;
 }
 
 .lab-out[data-tone="loading"] {
-  color: #c9c2ab;
+  color: var(--paper);
 }
 
 .fineprint {
